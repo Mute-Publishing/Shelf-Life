@@ -36,7 +36,18 @@ Output is written to `_book/`.
 
 ## Notebook freeze
 
-`catalogue.ipynb` is frozen (`execute: freeze: true` in `_quarto.yml`), so renders reuse the saved results in `_freeze/` and do not query the SPARQL endpoint. To refresh the catalogue, set `freeze: auto` (or `false`), render, and commit the updated `_freeze/` directory.
+`catalogue.ipynb` is frozen (`execute: freeze: true` in `_quarto.yml`), so renders reuse the saved results in `_freeze/` and do not query the SPARQL endpoint.
+
+- `_freeze/` must be committed. The GitHub Actions build does not install Python or Jupyter and relies on it.
+- Quarto stores one frozen result per output format in `_freeze/catalogue/execute-results/`: `html.json`, `tex.json` (PDF), `docx.json` and `epub.json`. All four must exist, otherwise CI tries to execute the notebook and fails with "Jupyter is not available".
+- With `freeze: true`, edits to the notebook are ignored until it is re-executed.
+
+To refresh the catalogue:
+
+1. Set `freeze: auto` (or `false`) in `_quarto.yml`.
+2. Run a full `quarto render` (not a single-file render) so all four formats are regenerated.
+3. Set `freeze: true` again and commit the updated `_freeze/` directory.
+4. To run the notebook in CI instead, add Python setup and `pip install -r requirements.txt` steps back to the workflow.
 
 ## Publishing
 

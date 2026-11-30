@@ -21,7 +21,7 @@ Mute archive catalogue: [Corpus Mute](https://corpus.metamute.org/)
 | `references.qmd`, `references.bib` | References |
 | `_quarto.yml` | Book configuration (HTML, PDF, DOCX, EPUB) |
 | `bare-urls-as-href.lua` | Pandoc filter for PDF output |
-| `fonts/inter/` | Inter font used for PDF output |
+| `fonts/inter/` | [Inter](https://github.com/rsms/inter) font (Regular, Bold, Italic, Bold Italic) used for PDF output, with its licence |
 
 ## Building locally
 
@@ -45,3 +45,5 @@ A GitHub Actions workflow (`.github/workflows/publish.yml`) renders the book and
 ## Licence
 
 Code is licensed under the [GNU General Public License v3.0](LICENSE). The book text is licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The Inter font in `fonts/inter/` is copyright (c) 2016 The Inter Project Authors and is licensed under the [SIL Open Font License 1.1](fonts/inter/LICENSE.txt). It is not covered by the GPL or CC BY-SA licences above.

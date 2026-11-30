@@ -1,0 +1,89 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Shelf Life"
+  subtitle: "Launching the Mute Magazine Archive"
+  author: "Slade School of Fine Art"
+  date: 2026-11-30
+  downloads: [pdf, docx, epub]
+  site-url: https://mute-publishing.github.io/Shelf-Life/
+  repo-url: https://github.com/Mute-Publishing/Shelf-Life/
+  repo-branch: main
+  page-footer:
+    center: "Licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)"
+  chapters:
+    - index.qmd
+    - catalogue.ipynb
+    - biographies.qmd
+    - loe.qmd
+    - references.qmd
+
+bibliography: references.bib
+license: "CC BY-SA"
+nocite: |
+  @mutecorpus, @mutemagazine, @thoburn2016antibook, @stallabrass2012digital,
+  @cidoccrm, @linkedart, @wikidata
+
+format:
+  html:
+    toc: false
+    theme:
+      light: zephyr
+      dark: darkly
+  pdf:
+    documentclass: scrbook
+    classoption:
+      - oneside
+      - openany
+    papersize: a5
+    fontsize: 10pt
+    pdf-engine: xelatex
+    toc-depth: 1
+    filters:
+      - bare-urls-as-href.lua
+    include-in-header:
+      text: |
+        \usepackage{fontspec}
+        \setmainfont{Inter-Regular.ttf}[
+          Path = fonts/inter/,
+          BoldFont = Inter-Bold.ttf,
+          ItalicFont = Inter-Italic.ttf,
+          BoldItalicFont = Inter-BoldItalic.ttf]
+        \setsansfont{Inter-Regular.ttf}[
+          Path = fonts/inter/,
+          BoldFont = Inter-Bold.ttf,
+          ItalicFont = Inter-Italic.ttf,
+          BoldItalicFont = Inter-BoldItalic.ttf]
+        \usepackage{etoolbox}
+        \usepackage{longtable,booktabs,array}
+        \usepackage{xcolor}
+        \usepackage{soul}
+        \setul{0.6ex}{0.4pt}
+        \setulcolor{black!40}
+        \newcommand{\greyul}[1]{\ul{#1}}
+        \publishers{\footnotesize Licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}}
+        \AtBeginDocument{%
+          \pagestyle{plain}%
+          \hypersetup{hidelinks}%
+          \let\origHref\href
+          \renewcommand{\href}[2]{\origHref{#1}{\greyul{#2}}}%
+        }
+        \AtBeginEnvironment{longtable}{\footnotesize\setlength{\tabcolsep}{3pt}\renewcommand{\greyul}[1]{#1}}
+    geometry:
+      - inner=10mm
+      - outer=10mm
+      - top=10mm
+      - bottom=10mm
+  docx: default
+  epub:
+    toc: true
+
+number-sections: false
+
+execute:
+  enabled: true
+  freeze: true
+  echo: false
+  warning: false

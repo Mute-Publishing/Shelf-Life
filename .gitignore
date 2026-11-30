@@ -1,0 +1,9 @@
+_book/
+.quarto/
+/.jupyter_cache/
+
+/.quarto/
+**/*.quarto_ipynb
+/.sparql_cache/
+
+/.luarc.json
